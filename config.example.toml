@@ -1,0 +1,19 @@
+# Copy to config.toml and fill in [sheet]. config.toml and the key file are git-ignored.
+
+[feeds]
+# Any Djinni search works: set filters on djinni.co/jobs/, then put /rss/ after /jobs in the URL.
+urls = [
+  "https://djinni.co/jobs/rss/?all_keywords=AutoCAD",
+  "https://djinni.co/jobs/rss/?primary_keyword=Python&exp_level=no_exp&exp_level=1y",
+]
+
+[filters]
+# A vacancy is kept if its title or description mentions any of these (case-insensitive).
+include = ["AutoCAD", "CAD", "Python", "automation", "автоматизац", "Google Sheets"]
+# ...and dropped if it mentions any of these.
+exclude = ["cold calling", "call center", "холодні дзвінки", "Senior", "Lead"]
+
+[sheet]
+spreadsheet_id = "paste-the-id-from-the-sheet-url"
+worksheet = "Vacancies"
+credentials = "service_account.json"
